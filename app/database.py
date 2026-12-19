@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATABASE_URL = "postgresql+psycopg://postgres:password@localhost:5432/nutritrack"
 
 engine = create_engine(DATABASE_URL)
-SessionLocal = sessionmaker(bind=engine)
+SessionLocal = sessionmaker(engine)
 
 
 class Base(DeclarativeBase):
