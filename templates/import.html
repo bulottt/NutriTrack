@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Импорт продуктов · NutriTrack{% endblock %}
+{% block content %}
+<section class="form-card narrow">
+    <h1>Импорт продуктов из CSV</h1>
+    <p class="muted">Файл должен содержать колонки: name, calories, proteins, fats, carbs, package_weight, package_price.</p>
+    {% if message %}<p class="success">{{ message }}</p>{% endif %}
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="post" action="/products/import" enctype="multipart/form-data" class="form-grid">
+        <label>CSV-файл
+            <input type="file" name="file" accept=".csv,text/csv" required>
+        </label>
+        <button type="submit">Загрузить и импортировать</button>
+    </form>
+    <p><a href="/static/sample_products.csv">Скачать пример CSV</a></p>
+</section>
+{% endblock %}

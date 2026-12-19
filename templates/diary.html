@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Дневник · NutriTrack{% endblock %}
+{% block content %}
+<h1>Дневник питания</h1>
+<section class="panel">
+    <h2>Итого за сегодня</h2>
+    <div class="cards compact">
+        <article class="card"><span>Калории</span><strong>{{ totals.calories }} ккал</strong></article>
+        <article class="card"><span>Белки</span><strong>{{ totals.proteins }} г</strong></article>
+        <article class="card"><span>Жиры</span><strong>{{ totals.fats }} г</strong></article>
+        <article class="card"><span>Углеводы</span><strong>{{ totals.carbs }} г</strong></article>
+        <article class="card"><span>Стоимость</span><strong>{{ totals.cost }}</strong></article>
+    </div>
+</section>
+<section class="form-card">
+    <h2>Добавить приём пищи</h2>
+    <p class="muted">Запись добавится без перезагрузки страницы, если JavaScript включён.</p>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <p id="diary-message" class="success" hidden></p>
+    <form id="diary-form" data-fetch="diary" method="post" action="/diary" class="form-grid two-columns">
+        <label>Продукт
+            <select name="product_id" required>
+                {% for product in products %}
+                <option value="{{ product.id }}">{{ product.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Вес порции, г
+            <input type="number" name="weight" min="0.1" step="any" required>
+        </label>
+        <label>Приём пищи
+            <select name="meal_type" required>
+                <option>Завтрак</option><option>Обед</option><option>Ужин</option><option>Перекус</option>
+            </select>
+        </label>
+        <label>Дата и время
+            <input type="datetime-local" name="eaten_at" value="{{ now_value }}" required>
+        </label>
+        <div class="form-actions"><button type="submit">Добавить запись</button></div>
+    </form>
+</section>
+<section class="panel">
+    <h2>Записи</h2>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>Дата</th><th>Приём</th><th>Продукт</th><th>Вес</th><th>Ккал</th><th>Б</th><th>Ж</th><th>У</th><th>Стоимость</th><th></th></tr></thead>
+        <tbody id="diary-entries">
+        {% for entry in entries %}
+        <tr id="entry-{{ entry.id }}">
+            <td>{{ entry.eaten_at }}</td><td>{{ entry.meal_type }}</td><td>{{ entry.product_name }}</td>
+            <td>{{ entry.weight }} г</td><td>{{ entry.calories }}</td><td>{{ entry.proteins }}</td>
+            <td>{{ entry.fats }}</td><td>{{ entry.carbs }}</td><td>{{ entry.cost }}</td>
+            <td><form method="post" action="/diary/{{ entry.id }}/delete"><button class="danger-link" type="submit">Удалить</button></form></td>
+        </tr>
+        {% else %}
+        <tr id="empty-diary"><td colspan="10">Записей пока нет.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</section>
+{% endblock %}

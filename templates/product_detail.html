@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} · NutriTrack{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <h1>{{ product.name }}</h1>
+        <p class="muted">Пищевая ценность указана на 100 граммов продукта.</p>
+    </div>
+    <div class="actions">
+        <a class="button secondary" href="/products">К списку продуктов</a>
+        {% if current_user.role == "admin" %}
+        <a class="button" href="/products/{{ product.id }}/edit">Изменить продукт</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="cards compact">
+    <div class="card"><span>Калории</span><strong>{{ product.calories }} ккал</strong></div>
+    <div class="card"><span>Белки</span><strong>{{ product.proteins }} г</strong></div>
+    <div class="card"><span>Жиры</span><strong>{{ product.fats }} г</strong></div>
+    <div class="card"><span>Углеводы</span><strong>{{ product.carbs }} г</strong></div>
+</div>
+
+<section class="panel">
+    <h2>Информация об упаковке</h2>
+    <p>Вес упаковки: <strong>{{ product.package_weight }} г</strong></p>
+    <p>Цена упаковки: <strong>{{ product.package_price }}</strong></p>
+</section>
+{% endblock %}

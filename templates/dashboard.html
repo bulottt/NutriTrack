@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Главная · NutriTrack{% endblock %}
+{% block content %}
+<h1>Добро пожаловать, {{ current_user.username }}!</h1>
+<p class="muted">Сводка за {{ today.strftime("%d.%m.%Y") }}.</p>
+<div class="cards">
+    <article class="card"><span>Калории</span><strong>{{ totals.calories }} ккал</strong>
+        {% if goal %}<small>Цель: {{ goal.calories_goal }} ккал</small>{% endif %}</article>
+    <article class="card"><span>Белки</span><strong>{{ totals.proteins }} г</strong>
+        {% if goal %}<small>Цель: {{ goal.protein_goal }} г</small>{% endif %}</article>
+    <article class="card"><span>Жиры</span><strong>{{ totals.fats }} г</strong>
+        {% if goal %}<small>Цель: {{ goal.fat_goal }} г</small>{% endif %}</article>
+    <article class="card"><span>Углеводы</span><strong>{{ totals.carbs }} г</strong>
+        {% if goal %}<small>Цель: {{ goal.carbs_goal }} г</small>{% endif %}</article>
+</div>
+<section class="panel">
+    <h2>Быстрые действия</h2>
+    <p><a class="button" href="/diary">Добавить приём пищи</a>
+       <a class="button secondary" href="/products">Открыть продукты</a>
+       <a class="button secondary" href="/goals">Настроить цели</a></p>
+</section>
+{% endblock %}

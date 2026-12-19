@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Мои цели · NutriTrack{% endblock %}
+{% block content %}
+<section class="form-card narrow">
+    <h1>Мои дневные цели</h1>
+    <p class="muted">Укажи, сколько калорий и БЖУ ты планируешь получать за день.</p>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="post" action="/goals" class="form-grid">
+        <label>Калории, ккал
+            <input type="number" name="calories_goal" min="1" required value="{{ goal.calories_goal if goal else 2000 }}">
+        </label>
+        <label>Белки, г
+            <input type="number" step="any" min="0" name="protein_goal" required value="{{ goal.protein_goal if goal else 120 }}">
+        </label>
+        <label>Жиры, г
+            <input type="number" step="any" min="0" name="fat_goal" required value="{{ goal.fat_goal if goal else 70 }}">
+        </label>
+        <label>Углеводы, г
+            <input type="number" step="any" min="0" name="carbs_goal" required value="{{ goal.carbs_goal if goal else 220 }}">
+        </label>
+        <button type="submit">Сохранить цели</button>
+    </form>
+</section>
+{% endblock %}

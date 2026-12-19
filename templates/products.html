@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Продукты · NutriTrack{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><h1>Продукты</h1><p class="muted">Пищевая ценность указана на 100 граммов.</p></div>
+    {% if current_user.role == "admin" %}
+    <div class="actions">
+        <a class="button" href="/products/new">Добавить продукт</a>
+        <a class="button secondary" href="/products/import">Импорт CSV</a>
+    </div>
+    {% endif %}
+</div>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<div class="table-wrap">
+<table>
+    <thead><tr><th>Название</th><th>Ккал</th><th>Белки</th><th>Жиры</th><th>Углеводы</th><th>Упаковка</th><th>Цена</th><th>Просмотр</th>
+    {% if current_user.role == "admin" %}<th>Действия</th>{% endif %}</tr></thead>
+    <tbody>
+    {% for product in products %}
+    <tr>
+        <td>{{ product.name }}</td><td>{{ product.calories }}</td><td>{{ product.proteins }}</td>
+        <td>{{ product.fats }}</td><td>{{ product.carbs }}</td>
+        <td>{{ product.package_weight }} г</td><td>{{ product.package_price }}</td>
+        <td><a href="/products/{{ product.id }}">Подробнее</a></td>
+        {% if current_user.role == "admin" %}
+        <td class="actions-cell">
+            <a href="/products/{{ product.id }}/edit">Изменить</a>
+            <form method="post" action="/products/{{ product.id }}/delete" onsubmit="return confirm('Удалить продукт?')">
+                <button class="danger-link" type="submit">Удалить</button>
+            </form>
+        </td>
+        {% endif %}
+    </tr>
+    {% else %}
+    <tr><td colspan="{{ 9 if current_user.role == 'admin' else 8 }}">Пока нет продуктов.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

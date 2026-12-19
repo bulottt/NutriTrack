@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Доступ запрещён · NutriTrack{% endblock %}
+{% block content %}
+<section class="form-card narrow">
+    <h1>403 — Доступ запрещён</h1>
+    <p>{{ detail or "У твоей учётной записи недостаточно прав для этой страницы." }}</p>
+    <p><a href="/dashboard">Вернуться на главную</a></p>
+</section>
+{% endblock %}

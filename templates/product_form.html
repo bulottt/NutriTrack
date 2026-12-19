@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} · NutriTrack{% endblock %}
+{% block content %}
+<section class="form-card">
+    <h1>{{ page_title }}</h1>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="post" action="{{ form_action }}" class="form-grid two-columns">
+        <label>Название
+            <input name="name" required value="{{ product.name if product else '' }}">
+        </label>
+        <label>Калории на 100 г
+            <input type="number" step="any" min="0" name="calories" required value="{{ product.calories if product else '' }}">
+        </label>
+        <label>Белки на 100 г
+            <input type="number" step="any" min="0" name="proteins" required value="{{ product.proteins if product else '' }}">
+        </label>
+        <label>Жиры на 100 г
+            <input type="number" step="any" min="0" name="fats" required value="{{ product.fats if product else '' }}">
+        </label>
+        <label>Углеводы на 100 г
+            <input type="number" step="any" min="0" name="carbs" required value="{{ product.carbs if product else '' }}">
+        </label>
+        <label>Вес упаковки, г
+            <input type="number" step="any" min="0.01" name="package_weight" required value="{{ product.package_weight if product else '' }}">
+        </label>
+        <label>Цена упаковки
+            <input type="number" step="any" min="0" name="package_price" required value="{{ product.package_price if product else '' }}">
+        </label>
+        <div class="form-actions"><button type="submit">Сохранить</button> <a href="/products">Отмена</a></div>
+    </form>
+</section>
+{% endblock %}
